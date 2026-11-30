@@ -129,11 +129,28 @@ inline void createMesh(Mesh& mesh,const std::vector<Vertex>& vertices,const std:
     
     glCreateVertexArrays(1, &mesh.vao);
     glVertexArrayVertexBuffer(mesh.vao, 0, mesh.vbo, 0, sizeof(Vertex));
+    //glVertexArrayVertexBuffer()
     glVertexArrayElementBuffer(mesh.vao, mesh.ebo);
    
     // TODO A1.5: configure position (location 0, 2 floats) and color (location 1, 3 floats).
     // Hint: Use glVertexArrayAttribFormat, glVertexArrayAttribBinding, and glEnableVertexArrayAttrib. Use offsetof(Vertex, x) / offsetof(Vertex, r) for byte offsets.
     // Both attributes use VBO binding index 0. u/v are not enabled yet.
+
+    #pragma region
+    // DSA 도입 함수 - 기존의 바인딩 
+    /* void glVertexArrayAttribFormat(
+        GLuint vaobj,           연결할 VAO 객체
+        GLuint attribindex,     Vertex Shader에서 정점 속성을 구분하기 위해 사용하는 인덱스 
+        GLint size,             
+        GLenum type,
+        GLboolean normalized, 
+        GLuint relativeoffset
+        ); 
+    */
+    #pragma endregion
+
+    glVertexArrayAttribFormat(mesh.vao, 0, 2, GL_FLOAT, GL_FALSE, offsetof(Vertex, x));
+
     mesh.indexCount=GLsizei(indices.size());
 }
 inline void drawMesh(const Mesh& mesh)
