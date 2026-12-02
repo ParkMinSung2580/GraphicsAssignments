@@ -137,7 +137,7 @@ inline void createMesh(Mesh& mesh,const std::vector<Vertex>& vertices,const std:
     // Both attributes use VBO binding index 0. u/v are not enabled yet.
 
     #pragma region
-    // DSA 도입 함수 - 기존의 바인딩 
+    // DSA 도입 함수
     /* void glVertexArrayAttribFormat(
         GLuint vaobj,           연결할 VAO 객체
         GLuint attribindex,     Vertex Shader에서 정점 속성을 구분하기 위해 사용하는 인덱스(GLSL에 사용되는 layout(location = N)과 대응)
@@ -146,6 +146,15 @@ inline void createMesh(Mesh& mesh,const std::vector<Vertex>& vertices,const std:
         GLboolean normalized,   GL_FALSE: 정수값을 그대로 정수형 입력으로 전달,GL_TRUE: 정수값을 0.0~1.0 범위의 실수로 변환 RBG값이 0~255의 값을 사용할때 실수형 0~1값으로 전달하게 할 때 사용
         GLuint relativeoffset   //시작 바이트 위치값 현재 offset()함수를 통해 Vertex 구조체 내부 멤버 변수의 시작 바이트를 알 수 있다. 그값을 전달
         ); 
+    
+
+        void glVertexArrayAttribBinding(
+        GLuint vaobj,
+        GLuint attribindex,     Vertex Attribute의 Location
+        GLuint bindingindex     Vertex Buffer Binding Index
+        );
+    
+
     */
     #pragma endregion
     
