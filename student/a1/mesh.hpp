@@ -51,26 +51,26 @@ inline std::vector<Vertex> houseVertices()
 
     vector<Vertex> roof // 정점 3개
     {
-        {-0.43f, 0.3f, 1.0f, 0.0f, 0.0f},
-        {0.43f, 0.3f, 1.0f, 0.0f, 0.0f},
+        {-0.5f, 0.2f, 1.0f, 0.0f, 0.0f},
+        {0.5f, 0.2f, 1.0f, 0.0f, 0.0f},
         {0.0f, 0.4f, 1.0f, 0.0f, 0.0f},
     };
 
     vector<Vertex> doors // 정점 4개
     {
-        {-0.05f, -0.3f, 0.9f, 0.7f, 0.4f},
-        {0.05f, -0.3f, 0.9f, 0.7f, 0.4f},
-        {0.05f, 0.05f, 0.9f, 0.7f, 0.4f},
-        {-0.05f, 0.05f, 0.9f, 0.7f, 0.4f},
+        {-0.05f, -0.4f, 0.6f, 0.3f, 0.0f},
+        {0.05f, -0.4f, 0.6f, 0.3f, 0.0f},
+        {0.05f, -0.1f, 0.6f, 0.3f, 0.0f},
+        {-0.05f, -0.1f, 0.6f, 0.3f, 0.0f},
     };
 
     vector<Vertex> windows // 정점 4개
     {
         //x : 0.25 ~ 0.35 y 0.1 ~ 0.2
-        {0.25f, 0.1f , 0.0f, 0.5f, 1.0f},
-        {0.35f, 0.1f , 0.0f, 0.5f, 1.0f},
-        {0.35f, 0.2f , 0.0f, 0.5f, 1.0f},
-        {0.25f, 0.2f , 0.0f, 0.5f, 1.0f},
+        {0.25f, 0.0f , 0.0f, 0.5f, 1.0f},
+        {0.35f, 0.0f , 0.0f, 0.5f, 1.0f},
+        {0.35f, 0.15f , 0.0f, 0.5f, 1.0f},
+        {0.25f, 0.15f , 0.0f, 0.5f, 1.0f},
     };
     
     vector<Vertex> vertices;
@@ -140,16 +140,24 @@ inline void createMesh(Mesh& mesh,const std::vector<Vertex>& vertices,const std:
     // DSA 도입 함수 - 기존의 바인딩 
     /* void glVertexArrayAttribFormat(
         GLuint vaobj,           연결할 VAO 객체
-        GLuint attribindex,     Vertex Shader에서 정점 속성을 구분하기 위해 사용하는 인덱스 
-        GLint size,             
-        GLenum type,
-        GLboolean normalized, 
-        GLuint relativeoffset
+        GLuint attribindex,     Vertex Shader에서 정점 속성을 구분하기 위해 사용하는 인덱스(GLSL에 사용되는 layout(location = N)과 대응)
+        GLint size,             크기 ex)현재 position 경우 x,y좌표 두개이므로 2,Color 는 3 
+        GLenum type,            데이터의 자료형 ex)GL_FLOAT
+        GLboolean normalized,   GL_FALSE: 정수값을 그대로 정수형 입력으로 전달,GL_TRUE: 정수값을 0.0~1.0 범위의 실수로 변환 RBG값이 0~255의 값을 사용할때 실수형 0~1값으로 전달하게 할 때 사용
+        GLuint relativeoffset   //시작 바이트 위치값 현재 offset()함수를 통해 Vertex 구조체 내부 멤버 변수의 시작 바이트를 알 수 있다. 그값을 전달
         ); 
     */
     #pragma endregion
-
+    
+    // Location 0 -> Position(x,y) vec2
     glVertexArrayAttribFormat(mesh.vao, 0, 2, GL_FLOAT, GL_FALSE, offsetof(Vertex, x));
+    glVertexArrayAttribBinding(mesh.vao, 0, 0);
+    glEnableVertexArrayAttrib(mesh.vao, 0);
+
+    // Location 1 -> Color (r,g,b) vec3
+    glVertexArrayAttribFormat(mesh.vao, 1, 3, GL_FLOAT, GL_FALSE, offsetof(Vertex, r));
+    glVertexArrayAttribBinding(mesh.vao, 1, 0);
+    glEnableVertexArrayAttrib(mesh.vao, 1);
 
     mesh.indexCount=GLsizei(indices.size());
 }
@@ -160,6 +168,10 @@ inline void drawMesh(const Mesh& mesh)
     // TODO A1.6: bind VAO and issue the indexed draw call.
     // Hint: Use glBindVertexArray followed by glDrawElements(mode, count, type, indices), with GL_TRIANGLES, GL_UNSIGNED_INT, and nullptr for the EBO start offset.
     // Count means number of indices, not number of triangles.
+
+    glBindVertexArray(mesh.vao);
+
+    glDrawElements(GL_TRIANGLES, mesh.indexCount, GL_UNSIGNED_INT, nullptr);
 }
 
 
