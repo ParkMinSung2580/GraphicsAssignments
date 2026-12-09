@@ -180,5 +180,34 @@ inline void drawObject(const Object& o, GLuint program, bool useSRT = false)
     // (column-major, transpose GL_FALSE).
     // glProgramUniformMatrix3fv uploads to the named program.
 
+    // TODO 모델 행렬을 계산하것을 uModel에 업로드 
+    // GLint 리턴값을 통하여 glGetUniformLocation함수를 호출하고 (유니폼 변수를 셰이더에서 들고와서)
+    // glProgramUniformMatrix3fv함수를 통해 행렬 적용
+
+    // (column-major, transpose GL_FALSE). -> GLSL 열 우선 
+    #pragma region glGetUniformLocation, glProgramUniformMatrix3fv함수
+    /*
+        GLint glGetUniformLocation(
+            GLuint program,         셰이더 프로그램의 ID
+            const GLchar* name      셰이더(GLSL)에서 선언된 변수이름(문자열)
+        )
+
+        GLint glProgramUniformMatrix3fv(
+            GLuint program,         셰이더 프로그램의 ID
+            GLint location,         glGetUniformLocation()으로 얻은 uniform 변수의 위치
+            GLsizei count,          전달할 3×3 행렬의 개수
+            GLboolean transpose,    행렬을 전치행렬로 변경 true(열 우선(column-major)) or false(행 우선(row-major)) 
+            const GLfloat *value    행렬 데이터가 저장된 GLfloat 배열의 시작 주소(mat3 -> 9개의 float)
+        )
+    */
+    #pragma endregion
+    // 모델 행렬 계산
+    Mat3 model = modelMatrix(o, useSRT);
+
+    // uModel 유니폼 Location 조회 및 행렬 데이터 전달
+    GLint location =glGetUniformLocation(program, "uModel");   //ID는 입력 scene.vert 파일에서 uModel변수를 들고왔다.
+    glProgramUniformMatrix3fv(program, location, 1, GL_FALSE, model.m.data());  //model의 행렬의 첫번째 주소 model.m.data();
+
+    //Mesh를 그림
     drawMesh(*o.mesh);
 }
