@@ -1,7 +1,10 @@
 #pragma once
 
 #include "mesh.hpp"
+#include <cmath>
 using namespace std;
+
+const float DEG_TO_RAD = pi / 180.0f;
 
 // CPU scene data. Mesh is shared; each Object owns only its transform state.
 struct Object
@@ -92,19 +95,19 @@ inline std::vector<Object> makeObjects(const Mesh& mesh)
         &mesh,              //mesh pointer
         {0.0f, 0.0f},       //position
         0,                  //angle
-        {1.0, 1.0f}         //size
+        {0.3, 0.3f}         //size
     });   
 
     objects.push_back({     //오른쪽
         &mesh,              
         {0.5f, 0.3f},
-        15,
+        15 * DEG_TO_RAD,
         {0.5f,0.5f} 
     }); 
     objects.push_back({     //왼쪽
         &mesh, 
         {-0.5f, 0.3f}, 
-        -15, 
+        -15 * DEG_TO_RAD,
         {0.7f,0.7f}
     }); 
 
@@ -126,7 +129,7 @@ inline void updateObject(Object& o, const App& app)
     // app.down(GLFW_KEY_...)를 사용해라. 아마도 유니티 getkeydown 함수인것같다 app.pressed -> 새로운 키를 눌렀을 때 frame 단위로 app.dt 
     // Object o 만 수정하고 vbo를 새로 만들거나 공유하는 메쉬 버텍스를 수정하지 마라 
     const float moveSpeed = 0.1f;
-    const float rotationSpeed = 3.0f;
+    const float rotationSpeed = 1.0f;
     const float scaleSpeed = 0.1f;
 
     // Translation
