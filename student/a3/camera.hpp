@@ -22,9 +22,9 @@ inline Mat3 viewMatrix(const Camera& c)
 
     // 이동 역행렬
     Mat3 translation{
-    1, 0, -c.position.x,
-    0, 1, -c.position.y,
-    0, 0, 1
+        1, 0, -c.position.x,
+        0, 1, -c.position.y,
+        0, 0, 1
     };
 
     // 회전 역행렬
@@ -41,7 +41,19 @@ inline Mat3 cameraToClipSpace(const Camera& c, float aspect)
 {
     // TODO A3.2: map the visible camera rectangle to clip-space xy in [-1, 1] with w = 1.
     // Hint: Reuse A2 scaling. Map each camera half-extent to 1 in NDC.
-    return Mat3::identity();
+
+    // aspect = height / width ​
+    // width = height * aspect
+
+    //half-extent
+    //half-height = halfHelight = c.height/2
+    //half-width = (c.height * aspect) / 2
+
+    return Mat3{
+        2 / (c.height * aspect) , 0 , 0,
+        0, 2 / c.height ,0,
+        0, 0 ,1
+    };
 }
 
 inline void updateCamera(Camera& c, const App& app)
