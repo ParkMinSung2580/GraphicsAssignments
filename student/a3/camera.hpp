@@ -13,7 +13,28 @@ inline Mat3 viewMatrix(const Camera& c)
 {
     // TODO A3.1: inverse camera pose; inverse rotation after inverse translation.
     // Hint: Reuse A2 rotation, translation, and Mat3 multiplication to construct the inverse camera transform.
-    return Mat3::identity();
+
+    // TODO A3.1: 카메라 포즈 반전; 역변환 후 회전 반전.
+    // 힌트: A2의 회전, 이동 및 Mat3의 곱셈 결과를 재사용하여 카메라 역변환을 구성하세요.
+    
+    //C = T * L  T = translation, L = Linear Transformation
+    //C역행렬 = L⁻¹ * T⁻¹
+
+    // 이동 역행렬
+    Mat3 translation{
+    1, 0, -c.position.x,
+    0, 1, -c.position.y,
+    0, 0, 1
+    };
+
+    // 회전 역행렬
+    Mat3 rotation{
+        cos(-c.angle), -sin(-c.angle), 0,
+        sin (-c.angle), cos(-c.angle), 0,
+        0, 0, 1
+    };
+
+    return rotation * translation;
 }
 
 inline Mat3 cameraToClipSpace(const Camera& c, float aspect)
