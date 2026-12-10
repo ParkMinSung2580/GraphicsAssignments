@@ -61,13 +61,92 @@ inline void updateCamera(Camera& c, const App& app)
     // TODO A3.3: arrows pan, U/J rotate, =/- zoom, C resets; clamp height to [2, 20].
     // Hint: Use app.down, app.pressed, and app.dt. Limit height with std::clamp or std::min/std::max.
     // Pan in world axes. Camera motion does not edit Object positions.
+
+    const float moveSpeed = 0.1f;
+    const float rotateSpeed = 1.0f;
+    const float zoomSpeed = 0.1f;
+
+    float min = 0.0f, max = 1;
+
+    //arrow pan
+    if (app.down(GLFW_KEY_LEFT))
+        c.position.x -= moveSpeed * app.dt;
+    
+    if (app.down(GLFW_KEY_RIGHT))
+        c.position.x += moveSpeed * app.dt;
+
+    if (app.down(GLFW_KEY_UP))
+        c.position.y += moveSpeed * app.dt;
+
+    if (app.down(GLFW_KEY_DOWN))
+        c.position.y -= moveSpeed * app.dt;
+
+    // Rotate U/J 
+    if (app.down(GLFW_KEY_U))
+        c.angle -= rotateSpeed * app.dt;
+
+    if (app.down(GLFW_KEY_J))
+        c.angle += rotateSpeed * app.dt;
+
+    // Zoom =/- 
+    if (app.down(GLFW_KEY_EQUAL))
+    {
+        c.height -= zoomSpeed * app.dt;         // Zoom in
+    }
+
+    if (app.down(GLFW_KEY_MINUS))
+    {
+        c.height += zoomSpeed * app.dt;         // Zoom out
+    }
+
+    // Limit zoom - clamp height to [2, 20].
+    c.height = std::clamp(c.height, 2.0f, 20.0f);
 }
 
 inline std::vector<Object> makeWorld(const Mesh& mesh)
 {
     // TODO A3.4: place houses both inside and outside the initial camera view.
     // Hint: Use std::vector<Object> with a shared mesh pointer. Determine the visible region from the initial camera height and aspect ratio.
-    return makeObjects(mesh);
+
+    vector<Object> objects;
+
+    objects.push_back({
+        &mesh,
+        {0.0f, 0.0f},       // Camera inside
+        0,
+        {0.1f, 0.1f}
+    });
+
+    objects.push_back({
+        &mesh,
+        {3.0f, 2.0f},       // Camera inside
+        0,
+        {0.1f, 0.1f}
+        });
+
+    objects.push_back({
+        &mesh,
+        {7.0f, 0.0f},       // Camera outside
+        0,
+        {0.1f, 0.1f}
+        });
+
+    objects.push_back({
+        &mesh,
+        {0.0f, 5.0f},       // Camera outside
+        0,
+        {0.1f, 0.1f}
+        });
+
+    objects.push_back({
+        &mesh,
+        {-8.0f, -4.0f},     // Camera outside
+        0,
+        {0.1f, 0.1f}
+        });
+
+    return objects;
+    //return makeObjects(mesh);
 }
 
 inline void uploadCamera(GLuint program, const Camera& c, int width, int height)
@@ -78,4 +157,15 @@ inline void uploadCamera(GLuint program, const Camera& c, int width, int height)
     // Hint: Use viewMatrix, cameraToClipSpace, glGetUniformLocation, and glProgramUniformMatrix3fv. Use floating-point division for aspect and GL_FALSE for transpose.
     // upload uView and uCameraToClipSpace.
     // Matrices are column-major.
+
+    float aspect = static_cast<float>(width) / height;  //명시적 캐스팅
+
+    viewMatrix(c);
+    cameraToClipSpace(c, aspect);
+
+    glGetUniformLocation(program, "uModel");
+    glGetUniformLocation(program, "uView");
+    glGetUniformLocation(program, "uCameraClipSpace");
+    
+    //glProgramUniformMatrix3fv(program,)
 }
