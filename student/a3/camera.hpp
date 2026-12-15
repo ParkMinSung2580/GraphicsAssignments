@@ -62,9 +62,9 @@ inline void updateCamera(Camera& c, const App& app)
     // Hint: Use app.down, app.pressed, and app.dt. Limit height with std::clamp or std::min/std::max.
     // Pan in world axes. Camera motion does not edit Object positions.
 
-    const float moveSpeed = 0.1f;
+    const float moveSpeed = 3.0f;
     const float rotateSpeed = 1.0f;
-    const float zoomSpeed = 0.1f;
+    const float zoomSpeed = 3.0f;
 
     float min = 0.0f, max = 1;
 
@@ -122,35 +122,35 @@ inline std::vector<Object> makeWorld(const Mesh& mesh)
         &mesh,
         {0.0f, 0.0f},       // Camera inside
         0,
-        {0.1f, 0.1f}
+        {1.0f, 1.0f}
     });
 
     objects.push_back({
         &mesh,
         {3.0f, 2.0f},       // Camera inside
         0,
-        {0.1f, 0.1f}
+        {1.0f, 1.0f}
         });
 
     objects.push_back({
         &mesh,
         {7.0f, 0.0f},       // Camera outside
         0,
-        {0.1f, 0.1f}
+        {1.0f, 1.0f}
         });
 
     objects.push_back({
         &mesh,
         {0.0f, 5.0f},       // Camera outside
         0,
-        {0.1f, 0.1f}
+        {1.0f, 1.0f}
         });
 
     objects.push_back({
         &mesh,
         {-8.0f, -4.0f},     // Camera outside
         0,
-        {0.1f, 0.1f}
+        {1.0f, 1.0f}
         });
 
     return objects;
