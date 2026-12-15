@@ -42,8 +42,8 @@ inline Mat3 cameraToClipSpace(const Camera& c, float aspect)
     // TODO A3.2: map the visible camera rectangle to clip-space xy in [-1, 1] with w = 1.
     // Hint: Reuse A2 scaling. Map each camera half-extent to 1 in NDC.
 
-    // aspect = height / width ​
-    // width = height * aspect
+    // aspect = width / height
+    // width = camera height * aspect
 
     //half-extent
     //half-height = halfHelight = c.height/2
@@ -99,6 +99,14 @@ inline void updateCamera(Camera& c, const App& app)
         c.height += zoomSpeed * app.dt;         // Zoom out
     }
 
+    // Reset 
+    if (app.pressed(GLFW_KEY_C))
+    {
+        c.position = { 0.0f, 0.0f };
+        c.angle = 0.0f;
+        c.height = 6.0f;
+    }
+
     // Limit zoom - clamp height to [2, 20].
     c.height = std::clamp(c.height, 2.0f, 20.0f);
 }
@@ -108,7 +116,7 @@ inline std::vector<Object> makeWorld(const Mesh& mesh)
     // TODO A3.4: place houses both inside and outside the initial camera view.
     // Hint: Use std::vector<Object> with a shared mesh pointer. Determine the visible region from the initial camera height and aspect ratio.
 
-    vector<Object> objects;
+    std::vector<Object> objects;
 
     objects.push_back({
         &mesh,
@@ -158,14 +166,18 @@ inline void uploadCamera(GLuint program, const Camera& c, int width, int height)
     // upload uView and uCameraToClipSpace.
     // Matrices are column-major.
 
+    // Calculate aspect 
     float aspect = static_cast<float>(width) / height;  //명시적 캐스팅
 
-    viewMatrix(c);
-    cameraToClipSpace(c, aspect);
+    // Calculate matrices
+    Mat3 viewModel = viewMatrix(c);
+    Mat3 CameraToClipSpaceMatrix = cameraToClipSpace(c, aspect);
 
-    glGetUniformLocation(program, "uModel");
-    glGetUniformLocation(program, "uView");
-    glGetUniformLocation(program, "uCameraClipSpace");
-    
-    //glProgramUniformMatrix3fv(program,)
+    // Get uniform locations
+    GLint location_View = glGetUniformLocation(program, "uView");
+    GLint location_CameraClipSpace = glGetUniformLocation(program, "uCameraToClipSpace");
+
+    // Upload view matrix and Camera To Clip Space
+    glProgramUniformMatrix3fv(program, location_View, 1, GL_FALSE, viewModel.m.data());
+    glProgramUniformMatrix3fv(program, location_CameraClipSpace, 1, GL_FALSE, CameraToClipSpaceMatrix.m.data());
 }
