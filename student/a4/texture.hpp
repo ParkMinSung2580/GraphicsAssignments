@@ -23,6 +23,39 @@ inline void createTexture(Texture& texture, const Image& image)
     // Hint: Use target=GL_TEXTURE_2D, internalformat=GL_RGB8, format=GL_RGB, and type=GL_UNSIGNED_BYTE. Set RGB row alignment with glPixelStorei(GL_UNPACK_ALIGNMENT, ...) and restore the previous state.
     // glCreateTextures / glTextureStorage2D / glTextureSubImage2D.
     // No mipmaps in this assignment; set a non-mipmap minification filter below.
+    
+    #pragma region DSA - Texture 함수
+    /* 
+        void glCreateTextures(      텍스처 객체 생성
+            GLenum target,          텍스처 종류 (과제에서 GL_TEXTURE_2D)
+            GLsizei n,              생성할 텍스처 객체 개수
+            GLuint* textures        생성된 텍스처 ID를 저장할 포인터
+    );
+
+        void glTextureStorage2D(    GPU 텍스처 저장 공간 할당
+            GLuint texture,         텍스처 객체 ID
+            GLsizei levels,         Mipmap 레벨 개수
+            GLenum internalformat,  내부 픽셀 저장 형식 (과제 - GL_RGB8)
+            GLsizei width,          텍스처 너비
+            GLsizei height          텍스처 높이
+    );
+        void glTextureSubImage2D(
+            GLuint texture,         텍스터 객체 ID
+            GLint level,            데이터를 업로드할 Mipmap 레벨
+            GLint xoffset,          텍스처 내 업로드 시작 X 위치
+            GLint yoffset,          텍스처 내 업로드 시작 Y 위치
+            GLsizei width,          업로드할 이미지 너비
+            GLsizei height,         업로드할 이미지 높이
+            GLenum format,          전달하는 픽셀 데이터 형식 (GL_RGB)
+            GLenum type,            픽셀 데이터의 자료형 (GL_UNSIGNED_BYTE)
+            const void* pixels      실제 픽셀 데이터 포인터
+    );
+    */
+    #pragma endregion
+
+    glCreateTextures(GL_TEXTURE_2D, 1, &texture.id);
+    glTextureStorage2D(texture,)
+
 }
 
 inline void textureSettings(const Texture& texture, bool linear, bool repeat)
