@@ -142,6 +142,9 @@ inline void createTexturedQuad(Mesh& mesh)
     // Existing position/color attributes come from A1 createMesh.
 
     //UV attribute(location=2)를 기존 VBO binding=0에 연결
+    glVertexArrayAttribFormat(mesh.vao, 2, 2, GL_FLOAT, GL_FALSE, offsetof(Vertex, u));
+    glVertexArrayAttribBinding(mesh.vao, 2, 0);
+    glEnableVertexArrayAttrib(mesh.vao, 2);
 }
 
 struct UvRect
