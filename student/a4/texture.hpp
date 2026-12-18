@@ -54,8 +54,8 @@ inline void createTexture(Texture& texture, const Image& image)
     #pragma endregion
 
     glCreateTextures(GL_TEXTURE_2D, 1, &texture.id);
-    glTextureStorage2D(texture,)
-
+    glTextureStorage2D(texture.id, 1, GL_RGB8, texture.width, texture.height);
+    glTextureSubImage2D(texture.id, 0, 0, 0, image.width, image.height, GL_RGB, GL_UNSIGNED_BYTE, image.rgb.data());
 }
 
 inline void textureSettings(const Texture& texture, bool linear, bool repeat)
@@ -65,6 +65,14 @@ inline void textureSettings(const Texture& texture, bool linear, bool repeat)
     // TODO A4.2: set min/mag filters and S/T wrap with glTextureParameteri.
     // Hint: Set GL_TEXTURE_MIN_FILTER/MAG_FILTER to GL_NEAREST or GL_LINEAR, and GL_TEXTURE_WRAP_S/T to GL_REPEAT or GL_CLAMP_TO_EDGE.
     // F toggles filtering. V toggles wrapping on the separate checker texture.
+
+    
+    // in/mag filters - 텍스처가 화면 픽셀에 매핑될 때 축소되거나 확대될 때 어떤 방식으로 색상을 샘플링할지 결정하는 텍스처 필터링 옵션
+    // GL_NEAREST -> uv좌표와 물리적 거리가 가장 가까운 텍셀 1개의 색상만 그대로 가져와서 사용 
+    // GL_LINEAR ->
+    // S/T 래핑 -  텍스처 좌표(UV)가 기본 범위인 0.0 ~ 1.0을 벗어났을 때 텍스처 바깥 영역을 어떻게 처리할지 정하는 규칙
+    
+    // Texture 필터링 관련 블로그 - https://202psj.tistory.com/1380
 }
 
 inline void createTexturedQuad(Mesh& mesh)
