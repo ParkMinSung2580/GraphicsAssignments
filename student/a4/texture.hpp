@@ -69,10 +69,22 @@ inline void textureSettings(const Texture& texture, bool linear, bool repeat)
     
     // in/mag filters - 텍스처가 화면 픽셀에 매핑될 때 축소되거나 확대될 때 어떤 방식으로 색상을 샘플링할지 결정하는 텍스처 필터링 옵션
     // GL_NEAREST -> uv좌표와 물리적 거리가 가장 가까운 텍셀 1개의 색상만 그대로 가져와서 사용 
-    // GL_LINEAR ->
-    // S/T 래핑 -  텍스처 좌표(UV)가 기본 범위인 0.0 ~ 1.0을 벗어났을 때 텍스처 바깥 영역을 어떻게 처리할지 정하는 규칙
+    // GL_LINEAR -> uv좌표 주변의 가장 가까운 텍셀 4개의 색상을 거리에 따라 보간하여 사용
     
+    // GL_TEXTURE_WRAP_S/T 
+    // S/T 래핑 -  텍스처 좌표(UV)가 기본 범위인 0.0 ~ 1.0을 벗어났을 때 텍스처 바깥 영역을 어떻게 처리할지 정하는 규칙
+    // GL_REPEAT -> uv좌표가 벗어나도 텍스쳐가 반복하도록 
+    // GL_CLAMP_TO_EDGE -> uv좌표가 벗어나면 끝부분(가장자리) 색상이 이어지도록
     // Texture 필터링 관련 블로그 - https://202psj.tistory.com/1380
+
+    GLint filter = linear ? GL_LINEAR : GL_NEAREST;
+    GLint wrap = repeat ? GL_REPEAT : GL_CLAMP_TO_EDGE;
+
+    //함수 호출 main함수 부분에 F V키 에 다른 토글 변경이 존재 값만 전달
+    glTextureParameteri(texture.id, GL_TEXTURE_MIN_FILTER, filter);
+    glTextureParameteri(texture.id, GL_TEXTURE_MAG_FILTER, filter);
+    glTextureParameteri(texture.id, GL_TEXTURE_WRAP_S, wrap);
+    glTextureParameteri(texture.id, GL_TEXTURE_WRAP_T, wrap);   
 }
 
 inline void createTexturedQuad(Mesh& mesh)
