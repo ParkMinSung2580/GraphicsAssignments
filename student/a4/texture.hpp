@@ -93,11 +93,55 @@ inline void createTexturedQuad(Mesh& mesh)
     // Hint: Use std::vector<Vertex>, std::vector<unsigned>, and createMesh. Vertex field order is x,y,r,g,b,u,v.
     // Bottom vertices have v=1, top vertices v=0 to match the provided PNG loader.
 
+    // TODO A4.3: 위치(position)와 UV 좌표를 포함하는 4개의 흰색 정점(vertex) 및 6개의 인덱스(index)를 생성합니다. A1에서 구현한 createMesh를 사용하세요.
+    // 힌트: std::vector<Vertex>, std::vector<unsigned> 및 createMesh를 사용하세요. Vertex 필드 순서는 x, y, r, g, b, u, v입니다.
+    // 제공된 PNG 로더와 호환되도록, 아래쪽 정점의 v 값은 1, 위쪽 정점의 v 값은 0으로 설정하세요.
     if (!mesh.vao) return;
+
+    //정점 필드 순서 x, y, r, g, b, u, v
+    std::vector<Vertex> vertices;
+
+    vector<Vertex> pos1{        // 왼쪽 하단 
+        {-0.3f, -0.15f},        // x, y     (Postion)
+        {1.0f,1.0f,1.0f},       // r, g, b  (Color)     흰색고정
+        {0.0f,1.0f},            // u, v     (UV좌표)    아래쪽 정점 v = 1 위쪽 정점 v = 0
+    };
+
+    vector<Vertex> pos2{        //오른쪽 하단
+        {0.3f, -0.15f},           
+        {1.0f,1.0f,1.0f},       
+        {1.0f,1.0f},           
+    };
+
+    vector<Vertex> pos3{        //오른쪽 상단
+        {0.3f, 0.15f},
+        {1.0f,1.0f,1.0f},
+        {1.0f,0.0f},
+    };  
+
+    vector<Vertex> pos4{        //왼쪽 상단
+        {-0.3f, 0.15f},
+        {1.0f,1.0f,1.0f},
+        {0.0f,0.0f},
+    };
+    
+    vertices.insert(vertices.end(), pos1.begin(), pos1.end());
+    vertices.insert(vertices.end(), pos2.begin(), pos2.end());
+    vertices.insert(vertices.end(), pos3.begin(), pos3.end());
+    vertices.insert(vertices.end(), pos4.begin(), pos4.end());
+
+    // 0:좌하단 1:우하단 2:우상단 3:좌상단
+    vector<unsigned int> indices{
+        0,1,2, 0,2,3, 4,5,6, 7,8,9, 7,9,10, 11,12,13, 11,13,14
+    };
+
+    createMesh(mesh, vertices, indices);
 
     // TODO A4.4: connect UV attribute location 2 (two floats) to VBO binding 0.
     // Hint: Use glVertexArrayAttribFormat, glVertexArrayAttribBinding, glEnableVertexArrayAttrib, and offsetof(Vertex, u).
     // Existing position/color attributes come from A1 createMesh.
+
+    //UV attribute(location=2)를 기존 VBO binding=0에 연결
 }
 
 struct UvRect
